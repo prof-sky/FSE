@@ -1,0 +1,33 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  qualitaet:
+    # TODO 1: Runner festlegen (Linux in der Cloud)
+    runs-on: TODO
+
+    steps:
+      # TODO 2: Repository auschecken (actions/checkout@v4)
+      - TODO
+
+      # TODO 3: Python bereitstellen (actions/setup-python@v5, Version 3.12)
+      - TODO
+
+      # TODO 4: Werkzeuge installieren (ruff, mypy, coverage, pytest)
+      - TODO
+
+      # TODO 5: Statische Analyse
+      - TODO
+
+      # TODO 6: Typpruefung fuer sample.py und protokoll.py
+      - TODO
+
+      # TODO 7: Tests ausfuehren
+      - TODO
+
+      # TODO 8: Abdeckung messen ...
+      - TODO
+
+      # TODO 9: ... und gegen die Schwelle pruefen (--fail-under=85)
+      - TODO

@@ -1,0 +1,2 @@
+# Abhaengigkeiten mit festen Versionen (Lockfile-Vorgabe der Vorlesung)
+requests==2.32.3
