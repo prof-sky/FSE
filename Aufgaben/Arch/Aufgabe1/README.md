@@ -15,26 +15,36 @@ Beim Lauf entsteht die Datei `alarme.db`.
 
 ## Aufgaben
 
-1. Kopplung benennen: welche Kopplungsarten aus der Vorlesung treten in `main.py` auf?
-   Ordne jede Art einer konkreten Zeile zu.
-2. Kohaesion bewerten: laesst sich `main.py` in einem Satz beschreiben?
-   Wenn nein, welche Aufgaben gehoeren nicht zusammen?
-3. Schichten einfuehren: zerlege den Monolithen in
-   - `domain.py`: Ereignis, Alarm und die Regel `bewerte_ereignis`
-   - `repository.py`: der sqlite-Zugriff hinter einer Methode `speichern(alarm)`
-   - `cli.py`: Einlesen der CSV-Datei und Ausgabe der Alarme
-   - `main.py`: nur noch die Verdrahtung der drei Teile
-4. Domaeene testbar machen: `bewerte_ereignis` soll ohne Datenbank und ohne `print`
-   aufrufbar sein. Schreibe dazu `test_domain.py` mit `unittest` und pruefe:
-   - ein Score ueber der Schwelle liefert einen Alarm
-   - ein Score unter oder auf der Schwelle liefert `None`
-5. Kontrolle: `python main.py` liefert nach dem Umbau dieselbe Ausgabe wie vorher.
+Teil A ohne KI (die Analyse ist der Lerngegenstand):
+
+1. `python main.py` ausfuehren: drei Alarme (Kamera 2, 5 und 7), danach `Fertig.`
+2. In `main.py` markieren: welche Zeilen sind die Regel, welche CSV, SQLite
+   und Ausgabe?
+3. Je Teil notieren: in welche Datei gehoert er nach der Zerlegung
+   (`domain.py`, `repository.py`, `cli.py`, `main.py`)?
+
+Teil B mit OpenCode:
+
+4. OpenCode in diesem Ordner starten und das Zielbild als Auftrag geben, zum Beispiel:
+
+   ```text
+   Zerlege main.py in domain.py (Ereignis, Alarm, bewerte_ereignis),
+   repository.py (SQLite hinter speichern(alarm)) und cli.py (CSV lesen,
+   Alarme ausgeben). main.py verdrahtet nur noch. Schreibe test_domain.py
+   mit unittest. Die Ausgabe von python main.py bleibt gleich.
+   ```
+
+5. Ergebnis pruefen, nicht glauben:
+   - Kommt `domain.py` ohne `sqlite3`, `csv` und `print` aus?
+   - Laeuft `python -m unittest test_domain.py` ohne Datenbankdatei?
+   - Liefert `python main.py` dieselbe Ausgabe wie vorher?
+6. Bei Maengeln per Prompt nachsteuern, nicht von Hand umschreiben.
 
 ## Abgabe / Nachweis
 
-- Die vier Dateien plus `test_domain.py`.
-- Notizen zu Aufgabe 1 und 2 (Stichpunkte genuegen).
-- Ausgabe von `python -m unittest test_domain.py`.
+- Notizen zu Aufgabe 1 bis 3 (Stichpunkte genuegen).
+- Die zerlegten Dateien plus `test_domain.py`.
+- 3 bis 5 Saetze: Was hat OpenCode gut gemacht, wo musste nachgesteuert werden?
 
 ## Zusatz (freiwillig)
 
