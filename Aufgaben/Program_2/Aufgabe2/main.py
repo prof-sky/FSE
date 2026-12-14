@@ -1,7 +1,7 @@
 import subprocess
 
 proc = subprocess.Popen(
-    ["node", "server.js"],
+    ["bun", "server.js"],
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE,
     text=True,

@@ -8,29 +8,34 @@ Datenfluss statt eines einmaligen Aufrufs.
 
 - `server.js` - JavaScript-Programm: liest Zahlen zeilenweise von `stdin`,
   quadriert sie und schreibt das Ergebnis auf `stdout`
-- `main.py` - Python-Programm: startet den JavaScript-Prozess und
+- `main.py` - Python-Programm: startet den JavaScript-Prozess mit Bun und
   kommuniziert über Pipes
 
 Der Code ist vollständig vorgegeben und mit Kommentaren erklärt. Die Aufgabe
-ist die Durchführung auf bwJupyter.
+ist die Durchführung auf bwJupyter (Profil Python).
 
-## Schritt 1: Node.js installieren
+## Schritt 1: Bun installieren und Kursrepo holen
 
-Node.js ist in der Jupyter-Umgebung nicht vorinstalliert. Installieren und
-prüfen:
+Terminal öffnen (*File → New → Terminal*). Bun ist eine JavaScript-Laufzeit
+(Ersatz für Node.js) und in der Jupyter-Umgebung nicht vorinstalliert:
 
 ```bash
-conda install -y -c conda-forge nodejs
-node --version
+curl -fsSL https://bun.sh/install | bash
+source ~/.bashrc
+bun --version
+
+cd ~/work
+git clone https://github.com/prof-sky/FSE.git
+cd ~/work/FSE/Aufgaben/Program_2/Aufgabe2
 ```
 
-## Schritt 2: Programm ausführen
+## Schritt 2: Programm ausführen (Terminal 1)
 
 ```bash
 python main.py
 ```
 
-Das Programm fragt im Terminal nach Zahlen. Z. B. `1`, `2`, `3` eintippen -
+Das Programm wartet auf Eingaben. Z. B. `1`, `2`, `3` eintippen -
 nach jeder Eingabe erscheint das Quadrat:
 
 ```
@@ -39,16 +44,17 @@ nach jeder Eingabe erscheint das Quadrat:
 9.0
 ```
 
-Beenden mit `Ctrl+C`.
+(1² = 1, 2² = 4, 3² = 9). Beenden mit `Ctrl+C`.
 
-(1² = 1, 2² = 4, 3² = 9)
+## Schritt 3: Zweiter Dialog parallel (Terminal 2)
 
-## Schritt 3: Zusatzaufgabe - zweiter Dialog (manuell, parallel)
-
-In einem zweiten Terminal den JavaScript-Prozess direkt starten:
+Ein zweites Terminal öffnen (*File → New → Terminal*). Jedes neue Terminal
+startet im Home-Ordner, daher zuerst in den Aufgabenordner wechseln und den
+JavaScript-Prozess direkt starten:
 
 ```bash
-node server.js
+cd ~/work/FSE/Aufgaben/Program_2/Aufgabe2
+bun server.js
 ```
 
 Während im ersten Terminal `main.py` läuft, Zahlen eintippen (z. B. `5`,

@@ -1,0 +1,9 @@
+# vom Notebook erzeugt
+compute.proto
+compute_pb2*.py
+server.py
+client.js
+node_modules/
+bun.lock
+package.json
+__pycache__/
