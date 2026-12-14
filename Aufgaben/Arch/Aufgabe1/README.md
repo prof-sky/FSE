@@ -25,7 +25,20 @@ Teil A ohne KI (die Analyse ist der Lerngegenstand):
 
 Teil B mit OpenCode:
 
-4. OpenCode in diesem Ordner starten und das Zielbild als Auftrag geben, zum Beispiel:
+4. OpenCode im Terminal installieren und in diesem Ordner starten:
+
+   ```bash
+   curl -fsSL https://opencode.ai/install | bash
+   source ~/.bashrc
+   cd ~/work/FSE/Aufgaben/Arch/Aufgabe1 && opencode
+   ```
+
+   In OpenCode mit `/models` das kostenlose Modell `deepseek-v4.1-flash-free`
+   waehlen; Schluessel oder Anmeldung sind nicht noetig.
+   Auf bwJupyter ist OpenCode nach einem Neustart des Servers wieder weg,
+   dann die Installation wiederholen.
+
+   Das Zielbild als Auftrag geben, zum Beispiel:
 
    ```text
    Zerlege main.py in domain.py (Ereignis, Alarm, bewerte_ereignis),
